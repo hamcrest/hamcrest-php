@@ -40,7 +40,22 @@ class SeriesMatchingOnce
      */
     public function matches($item): bool
     {
-        return $this->_isNotSurplus($item) && $this->_isMatched($item);
+        if (empty($this->_elementMatchers)) {
+            $this->_mismatchDescription->appendText('Not matched: ')->appendValue($item);
+
+            return false;
+        }
+
+        $this->_nextMatchKey = array_shift($this->_keys);
+        $nextMatcher = array_shift($this->_elementMatchers);
+
+        if (!$nextMatcher->matches($item)) {
+            $this->_describeMismatch($nextMatcher, $item);
+
+            return false;
+        }
+
+        return true;
     }
 
     public function isFinished(): bool
@@ -56,37 +71,6 @@ class SeriesMatchingOnce
     }
 
     // -- Private Methods
-
-    /**
-     * @param mixed $item
-     */
-    private function _isNotSurplus($item): bool
-    {
-        if (empty($this->_elementMatchers)) {
-            $this->_mismatchDescription->appendText('Not matched: ')->appendValue($item);
-
-            return false;
-        }
-
-        return true;
-    }
-
-    /**
-     * @param mixed $item
-     */
-    private function _isMatched($item): bool
-    {
-        $this->_nextMatchKey = array_shift($this->_keys);
-        $nextMatcher = array_shift($this->_elementMatchers);
-
-        if (!$nextMatcher->matches($item)) {
-            $this->_describeMismatch($nextMatcher, $item);
-
-            return false;
-        }
-
-        return true;
-    }
 
     /**
      * @param mixed $item

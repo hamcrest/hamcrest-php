@@ -1,18 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Cannot call method matches\(\) on Hamcrest\\Matcher\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: ../hamcrest/Hamcrest/Arrays/SeriesMatchingOnce.php
-
-		-
-			message: '#^Parameter \#1 \$matcher of method Hamcrest\\Arrays\\SeriesMatchingOnce\:\:_describeMismatch\(\) expects Hamcrest\\Matcher, Hamcrest\\Matcher\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../hamcrest/Hamcrest/Arrays/SeriesMatchingOnce.php
-
-		-
 			message: '#^Cannot call method toString\(\) on class\-string\|object\.$#'
 			identifier: method.nonObject
 			count: 1
